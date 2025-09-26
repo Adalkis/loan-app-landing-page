@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+    </style>
+  </head>
+  <script>
+    let isMobile = window.innerWidth <= 768;
+
+    window.onload = () => {
+      if (!isMobile) {
+        const icon = document.getElementsByClassName("icon")[0];
+
+        icon.style.display = "none";
+      } else {
+        const homeParagraph =
+          document.getElementsByClassName("home-paragraph")[0];
+        const navLinks = document.getElementsByClassName("nav-links")[0];
+        const servicesImage =
+          document.getElementsByClassName("services-image")[0];
+
+        homeParagraph.style.display = "none";
+        navLinks.style.display = "none";
+        servicesImage.style.display = "none";
+      }
+    };
+
+    function toggleMenu() {
+      const navLinks = document.getElementsByClassName("mobile-nav-links")[0];
+
+      if (navLinks.style.display === "block") {
+        navLinks.style.display = "none";
+      } else {
+        navLinks.style.display = "block";
+      }
+    }
+
+    function activateLink(linkIndex) {
+      const links = document.getElementsByClassName("nav-link");
+
+      for (let i = 0; i < links.length; i++) {
+        links[i].classList.remove("active");
+      }
+      links[linkIndex].classList.add("active");
+
+      if (isMobile) {
+        toggleMenu();
+      }
+    }
+  </script>
+  <body>
+    <!-- Navbar -->
+    <div class="mobile-nav-links">
+      <a class="nav-link" href="#home" onclick="activateLink(0)">Home</a>
+      <a class="nav-link" href="#services" onclick="activateLink(1)"
+        >Servicios</a
+      >
+      <a class="nav-link" href="#howWeWork" onclick="activateLink(2)"
+        >Cómo trabajamos?</a
+      >
+    </div>
+    <div class="topnav">
+      <a href="#home" class="logo">PréstamosRápidos</a>
+
+      <div class="flex nav-links">
+        <a class="nav-link" href="#home" onclick="activateLink(0)">Home</a>
+        <a class="nav-link" href="#services" onclick="activateLink(1)"
+          >Servicios</a
+        >
+        <a class="nav-link" href="#howWeWork" onclick="activateLink(2)"
+          >Cómo trabajamos?</a
+        >
+        <button class="custom-button nav-link">Solicitar Préstamo</button>
+      </div>
+
+      <a href="javascript:void(0);" class="icon" onclick="toggleMenu()">
+        <i class="fa fa-bars"></i>
+      </a>
+    </div>
+    <main>
+      <!-- Home -->
+      <section id="home" class="home-section horizontal-padding">
+        <div>
+          <h1 class="title text-start home-title">
+            Préstamos Rápidos y Fáciles para Sus Necesidades Financieras.
+          </h1>
+          <p class="paragraph home-paragraph text-start">
+            Ofrecemos préstamos para que puedas cubrir tus necesidades
+            financieras.Con un proceso ágil y transparente, obtienes el dinero
+            que necesitas en el momento justo y con total confianza.
+          </p>
+          <button class="custom-button">Solicitar Préstamo</button>
+        </div>
+        <img class="home-image" src="images/home.svg" alt="Home" />
+      </section>
+
+      <!-- Services -->
+      <section class="services-section horizontal-padding" id="services">
+        <div class="center-content">
+          <h1 class="title">Nuestros Servicios</h1>
+          <div class="service-card horizontal-padding">
+            <img
+              class="services-image"
+              src="images/personalLoan.svg"
+              alt="personalLoan"
+            />
+            <div class="center-content">
+              <h2 class="sub-title">Préstamos Personales</h2>
+              <p class="paragraph">
+                En nuestra empresa te ofrecemos préstamos personales diseñados
+                para ayudarte a cubrir tus necesidades financieras con confianza
+                y seguridad.
+              </p>
+              <button class="custom-button">Realizar solicitud</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How we work -->
+      <section id="howWeWork">
+        <div class="center-content">
+          <h1 class="title">¿Cómo trabajamos?</h1>
+          <h4 class="how-we-work-subtitle">
+            Este es el proceso para solicitar un préstamo
+          </h4>
+        </div>
+        <div class="center-content horizontal-padding">
+          <div class="how-we-work-wrapper-content">
+            <img class="image" src="images/application.svg" alt="application" />
+            <div class="flex">
+              <h2 class="step">1</h2>
+              <div class="how-we-work-content">
+                <h1 class="title how-we-work-title">Aplicación</h1>
+                <p class="paragraph">
+                  El prestatario envía una solicitud de préstamo en nuestra
+                  plataforma. La solicitud incluye información personal y
+                  financiera, como ingresos, historial de cuenta bancaria, etc.
+                </p>
+                <button class="custom-button">Completar aplicación</button>
+              </div>
+            </div>
+          </div>
+          <div class="how-we-work-wrapper-content reverse-content">
+            <img
+              class="image"
+              src="images/verification.svg"
+              alt="verification"
+            />
+            <div class="flex">
+              <h2 class="step">2</h2>
+              <div class="how-we-work-content">
+                <h1 class="title how-we-work-title">Verificación</h1>
+                <p class="paragraph">
+                  Una vez recibida la solicitud, nuestro sistema permite al
+                  cliente cargar de manera segura sus documentos. Con esta
+                  información, realizamos un proceso de verificación en
+                  diferentes plataformas para confirmar que los datos
+                  suministrados sean correctos y confiables. Esto nos asegura
+                  tomar decisiones responsables y ofrecer un servicio
+                  transparente a cada solicitante.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="how-we-work-wrapper-content">
+            <img class="image" src="images/approve.svg" alt="approve" />
+            <div class="flex">
+              <h2 class="step">3</h2>
+              <div class="how-we-work-content">
+                <h1 class="title how-we-work-title">
+                  Aprobación y proceso de firma
+                </h1>
+                <p class="paragraph">
+                  Una vez completada la verificación de la información y
+                  documentos, evaluamos el perfil del cliente para aprobar su
+                  solicitud.
+                  <br />
+                  Tras la aprobación, el cliente pasa a firmar un pagaré
+                  notarial en la oficina de nuestra abogada, asegurando la
+                  validez legal y la formalidad del préstamo.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="how-we-work-wrapper-content reverse-content">
+            <img class="image" src="images/complete.svg" alt="complete" />
+            <div class="flex">
+              <h2 class="step">4</h2>
+              <div class="how-we-work-content">
+                <h1 class="title how-we-work-title">Desembolso</h1>
+                <p class="paragraph">
+                  Una vez completado el proceso de firma, el monto será
+                  desembolsado directamente a tu cuenta en tiempo récord. Nos
+                  aseguramos de que recibas el dinero de manera segura, para que
+                  puedas utilizarlo inmediatamente en lo que necesites, sin
+                  trámites complicados ni esperas innecesarias.
+                </p>
+                <button class="custom-button">Solicitar desembolso</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
